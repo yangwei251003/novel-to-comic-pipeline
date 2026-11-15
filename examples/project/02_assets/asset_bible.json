@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "style": {
+    "preset": "cel",
+    "prompt": "Original modern Chinese graphic novel, precise semi-realistic cel-shaded manhua character work, midnight teal, graphite and restrained warm amber. Strong silhouettes, clean comic gutters and clear expressions. Opaque full page.",
+    "reference": "02_assets/cast.png"
+  },
+  "visual_checks": {
+    "thumbnail_64px": true,
+    "grayscale": true,
+    "group": true,
+    "group_reference": "02_assets/cast.png"
+  },
+  "scenes": [
+    {
+      "id": "pump_room",
+      "anchor": "Rainy industrial pump room, rectangular narrow window behind wall-mounted round gauge, cool pipes, green cabinet lamp and an inspection trough."
+    },
+    {
+      "id": "two_cups",
+      "anchor": "Same maintenance room after rescue, at a worn wood table under soft warm window light, two plain paper cups."
+    },
+    {
+      "id": "pump_room_vertical",
+      "anchor": "Rainy industrial pump room, rectangular narrow window behind wall-mounted round gauge, cool pipes, green cabinet lamp and an inspection trough."
+    },
+    {
+      "id": "two_cups_vertical",
+      "anchor": "Same maintenance room after rescue, at a worn wood table under soft warm window light, two plain paper cups."
+    }
+  ],
+  "characters": [
+    {
+      "id": "chen_yan",
+      "name": "陈砚",
+      "function": "carrier",
+      "silhouette": "Lean mechanic, messy wavy hair, rolled sleeves.",
+      "colors": [
+        "#4A4542",
+        "#202026",
+        "#E4DBCE"
+      ],
+      "signature": "Small white chalk stick in chest pocket.",
+      "anchor": "Early-thirties lean Chinese man, straight black brows, distinct wavy short black hair, clean shaven. Charcoal textured rolled coverall.",
+      "locked_features": [
+        "Rolled charcoal mechanic coverall",
+        "Short wavy black hair",
+        "White chalk"
+      ],
+      "references": {
+        "portrait": "02_assets/chen.png",
+        "turnaround": "02_assets/chen.png",
+        "expressions": "02_assets/chen.png"
+      },
+      "outfits": [
+        {
+          "id": "rain_shift",
+          "description": "Early-thirties lean Chinese man, straight black brows, distinct wavy short black hair, clean shaven. Charcoal textured rolled coverall."
+        }
+      ]
+    },
+    {
+      "id": "lin_jianwei",
+      "name": "林见微",
+      "function": "outlet",
+      "silhouette": "Blunt bob and distinctive single radio headset, short rain jacket.",
+      "colors": [
+        "#526D68",
+        "#22242A",
+        "#303138"
+      ],
+      "signature": "Black single-cup headset with short boom.",
+      "anchor": "Adult Chinese woman with black blunt bob, headset, sea-green rain shell, black trousers.",
+      "locked_features": [
+        "Black bob",
+        "Single radio headset",
+        "Sea-green shell"
+      ],
+      "references": {
+        "portrait": "02_assets/lin.png",
+        "turnaround": "02_assets/lin.png",
+        "expressions": "02_assets/lin.png"
+      },
+      "outfits": [
+        {
+          "id": "rain_shift",
+          "description": "Adult Chinese woman with black blunt bob, headset, sea-green rain shell, black trousers."
+        }
+      ]
+    },
+    {
+      "id": "gao_heng",
+      "name": "高衡",
+      "function": "mirror",
+      "silhouette": "Broad, square shoulders, safety helmet, long structured coat.",
+      "colors": [
+        "#DBA524",
+        "#243045",
+        "#161719"
+      ],
+      "signature": "Yellow unbranded hard hat.",
+      "anchor": "Stocky older Chinese man with gray temples, broad square face, yellow safety helmet and navy raincoat.",
+      "locked_features": [
+        "Gray temples",
+        "Yellow helmet",
+        "Long navy coat"
+      ],
+      "references": {
+        "portrait": "02_assets/gao.png",
+        "turnaround": "02_assets/gao.png",
+        "expressions": "02_assets/gao.png"
+      },
+      "outfits": [
+        {
+          "id": "rain_shift",
+          "description": "Stocky older Chinese man with gray temples, broad square face, yellow safety helmet and navy raincoat."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "page_id": "p04",
+  "episode_id": "e01",
+  "scene_id": "two_cups",
+  "aspect_ratio": "3:4",
+  "grid_layout": "GRID_3A_SPLASH",
+  "recommended_text_mode": "native_text",
+  "hook": "两只纸杯的杯沿碰在一起，两人约好明天喝茶。",
+  "panels": [
+    {
+      "panel_index": 1,
+      "spatial_slot": "top",
+      "shot_type": "medium shot",
+      "action_description": "Calmer old pump house in pre-dawn, after the rain. Chen on screen left sits at the worn wooden table near a steaming paper cup, Lin at screen right sets down a second cup. Warm amber practical light, no hard hat man.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        },
+        {
+          "id": "lin_jianwei",
+          "outfit": "rain_shift",
+          "side": "right",
+          "gaze": "left"
+        }
+      ],
+      "bubbles": []
+    },
+    {
+      "panel_index": 2,
+      "spatial_slot": "main",
+      "shot_type": "close-up",
+      "action_description": "The dominant quiet intimate shot in an eye-level two-shot. Chen in charcoal rolled coverall on the left brings his open palm toward Lin, Lin on the right gently meets it with her hand. Intentional frontal adult emotional eye contact; her headset and teal jacket remain visible. Two plain paper cups below. Keep faces at mid-height, upper left and upper right wall spaces are empty.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        },
+        {
+          "id": "lin_jianwei",
+          "outfit": "rain_shift",
+          "side": "right",
+          "gaze": "left"
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "b1",
+          "speaker": "chen_yan",
+          "bubble_type": "speech",
+          "position": [
+            0.07,
+            0.1,
+            0.43,
+            0.26
+          ],
+          "tail_target": [
+            0.27,
+            0.48
+          ],
+          "text": "明天？"
+        },
+        {
+          "id": "b2",
+          "speaker": "lin_jianwei",
+          "bubble_type": "speech",
+          "position": [
+            0.51,
+            0.08,
+            0.42,
+            0.26
+          ],
+          "tail_target": [
+            0.72,
+            0.47
+          ],
+          "text": "明天。"
+        }
+      ]
+    },
+    {
+      "panel_index": 3,
+      "spatial_slot": "bottom",
+      "shot_type": "extreme close-up",
+      "action_description": "Thin quiet closing panel only shows two plain paper cup rims touching, one small warm steam wisp in the still room. No characters, words or lettering.",
+      "characters": [],
+      "bubbles": []
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Novel-to-comic story outline",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "channel": {
+          "enum": [
+            "male",
+            "female",
+            "cross",
+            "unspecified"
+          ]
+        },
+        "primary_pattern": {
+          "$ref": "#/$defs/pattern"
+        },
+        "secondary_patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          },
+          "uniqueItems": true
+        },
+        "drivers": {
+          "type": "object",
+          "properties": {
+            "cliffhanger": {
+              "type": "object",
+              "properties": {
+                "intensity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "unresolved_pages": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "intensity",
+                "unresolved_pages",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "reward": {
+              "type": "object",
+              "properties": {
+                "interval_pages": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pattern": {
+                  "enum": [
+                    "fixed",
+                    "variable",
+                    "none"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "interval_pages",
+                "pattern",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "progress": {
+              "type": "object",
+              "properties": {
+                "visible_nodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "visible_nodes",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "emotion": {
+              "type": "object",
+              "properties": {
+                "peak": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "trough": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "peak",
+                "trough",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "investment": {
+              "type": "object",
+              "properties": {
+                "open_threads": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "serialized_investment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "open_threads",
+                "serialized_investment",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cliffhanger",
+            "reward",
+            "progress",
+            "emotion",
+            "investment"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "topics",
+        "channel",
+        "primary_pattern",
+        "secondary_patterns",
+        "drivers"
+      ],
+      "additionalProperties": false
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/episode"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "classification",
+    "episodes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "pattern": {
+      "enum": [
+        "growth",
+        "game",
+        "compensation",
+        "information_gap",
+        "emotion",
+        "research"
+      ]
+    },
+    "side": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "episode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scene"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "summary",
+        "scenes"
+      ],
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "axis": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "positions": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/id"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/side"
+              }
+            }
+          },
+          "required": [
+            "description",
+            "positions"
+          ],
+          "additionalProperties": false
+        },
+        "continuity_in": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "continuity_out": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/page"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "location",
+        "time",
+        "axis",
+        "continuity_in",
+        "continuity_out",
+        "pages"
+      ],
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "beat": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "hook": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_span"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "beat",
+        "hook",
+        "source_spans"
+      ],
+      "additionalProperties": false
+    },
+    "source_span": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^raw_novel/[^/\\\\:]+\\.(?:[Tt][Xx][Tt]|[Mm][Dd])$"
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "start_line",
+        "end_line"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

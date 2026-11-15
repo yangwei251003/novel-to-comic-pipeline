@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "page_id": "p02",
+  "page_script_sha256": "efa5a900ff8fd4309b9159980b4793772f7c71092847a7f073af80f0842c41d8",
+  "candidate_sha256": "2379d5b4950b5c7ffe5a0cd48bdc81315449d2671fcf3e91b6b3c41f40d366b6",
+  "scores": {
+    "grid_and_layout": 29,
+    "character_consistency": 29,
+    "anatomy_and_artifacts": 14,
+    "text_and_bubbles": 25
+  },
+  "total_score": 97,
+  "decision": "PASS",
+  "issues_detected": [],
+  "panel_comparison": [
+    {
+      "panel_index": 1,
+      "expected": [
+        0.025,
+        0.025,
+        0.4675,
+        0.25
+      ],
+      "observed": [
+        0.017495395948434623,
+        0.014502762430939226,
+        0.47421731123388583,
+        0.28107734806629836
+      ],
+      "overlap_ratio": 0.8741
+    },
+    {
+      "panel_index": 2,
+      "expected": [
+        0.5075,
+        0.025,
+        0.4675,
+        0.25
+      ],
+      "observed": [
+        0.5064456721915286,
+        0.014502762430939226,
+        0.47605893186003684,
+        0.28107734806629836
+      ],
+      "overlap_ratio": 0.8734
+    },
+    {
+      "panel_index": 3,
+      "expected": [
+        0.025,
+        0.29,
+        0.95,
+        0.53
+      ],
+      "observed": [
+        0.017495395948434623,
+        0.3080110497237569,
+        0.9650092081031307,
+        0.5027624309392266
+      ],
+      "overlap_ratio": 0.9346
+    },
+    {
+      "panel_index": 4,
+      "expected": [
+        0.025,
+        0.835,
+        0.95,
+        0.14
+      ],
+      "observed": [
+        0.017495395948434623,
+        0.8218232044198895,
+        0.9650092081031307,
+        0.16505524861878454
+      ],
+      "overlap_ratio": 0.835
+    }
+  ],
+  "bubble_readback": [
+    {
+      "id": "b1",
+      "panel_index": 3,
+      "expected_text": "这次我签。",
+      "observed_text": "这次我签。",
+      "expected_speaker": "gao_heng",
+      "observed_speaker": "gao_heng",
+      "bbox": [
+        0.6556169429097606,
+        0.31767955801104975,
+        0.2983425414364641,
+        0.13259668508287292
+      ],
+      "tail_target": [
+        0.6316758747697975,
+        0.47513812154696133
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": true
+    }
+  ]
+}

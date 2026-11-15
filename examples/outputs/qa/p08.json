@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "page_id": "p08",
+  "page_script_sha256": "4cdf580de24d351cbe6330f44fe93f55ef0862eb382b3326bc9c79c3f8ba3372",
+  "candidate_sha256": "6818e133ed5f5d99f35c5a480771d8f1e0068e0bc7b9df1464347662edecf84e",
+  "scores": {
+    "grid_and_layout": 27,
+    "character_consistency": 29,
+    "anatomy_and_artifacts": 14,
+    "text_and_bubbles": 25
+  },
+  "total_score": 95,
+  "decision": "PASS",
+  "issues_detected": [],
+  "panel_comparison": [
+    {
+      "panel_index": 1,
+      "expected": [
+        0.025,
+        0.025,
+        0.95,
+        0.15
+      ],
+      "observed": [
+        0.01901901901901902,
+        0.0670045045045045,
+        0.9619619619619619,
+        0.178490990990991
+      ],
+      "overlap_ratio": 0.4848
+    },
+    {
+      "panel_index": 2,
+      "expected": [
+        0.025,
+        0.19,
+        0.95,
+        0.65
+      ],
+      "observed": [
+        0.01901901901901902,
+        0.25394144144144143,
+        0.9619619619619619,
+        0.5343468468468469
+      ],
+      "overlap_ratio": 0.8136
+    },
+    {
+      "panel_index": 3,
+      "expected": [
+        0.025,
+        0.855,
+        0.95,
+        0.12
+      ],
+      "observed": [
+        0.01901901901901902,
+        0.7978603603603603,
+        0.9619619619619619,
+        0.13682432432432431
+      ],
+      "overlap_ratio": 0.4455
+    }
+  ],
+  "bubble_readback": [
+    {
+      "id": "b1",
+      "panel_index": 2,
+      "expected_text": "明天？",
+      "observed_text": "明天？",
+      "expected_speaker": "chen_yan",
+      "observed_speaker": "chen_yan",
+      "bbox": [
+        0.08708708708708708,
+        0.294481981981982,
+        0.36236236236236236,
+        0.12556306306306306
+      ],
+      "tail_target": [
+        0.2902902902902903,
+        0.4543918918918919
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": true
+    },
+    {
+      "id": "b2",
+      "panel_index": 2,
+      "expected_text": "明天。",
+      "observed_text": "明天。",
+      "expected_speaker": "lin_jianwei",
+      "observed_speaker": "lin_jianwei",
+      "bbox": [
+        0.5135135135135135,
+        0.2899774774774775,
+        0.3633633633633634,
+        0.13063063063063063
+      ],
+      "tail_target": [
+        0.7057057057057057,
+        0.46565315315315314
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": true
+    }
+  ]
+}

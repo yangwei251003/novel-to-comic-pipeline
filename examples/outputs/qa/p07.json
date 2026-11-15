@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "page_id": "p07",
+  "page_script_sha256": "5809a01f85ad7a83ab8036cc26e7e582a96e548099962b9f82496950155a60a0",
+  "candidate_sha256": "ca38c57c3507f8e7476da16f79a94b9dd9027872d3c0c160dc4b35ddff84f258",
+  "scores": {
+    "grid_and_layout": 28,
+    "character_consistency": 29,
+    "anatomy_and_artifacts": 14,
+    "text_and_bubbles": 25
+  },
+  "total_score": 96,
+  "decision": "PASS",
+  "issues_detected": [],
+  "panel_comparison": [
+    {
+      "panel_index": 1,
+      "expected": [
+        0.025,
+        0.025,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.021021021021021023,
+        0.06475225225225226,
+        0.47047047047047047,
+        0.28603603603603606
+      ],
+      "overlap_ratio": 0.761
+    },
+    {
+      "panel_index": 2,
+      "expected": [
+        0.5075,
+        0.025,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.5105105105105106,
+        0.06475225225225226,
+        0.46846846846846846,
+        0.28603603603603606
+      ],
+      "overlap_ratio": 0.7581
+    },
+    {
+      "panel_index": 3,
+      "expected": [
+        0.025,
+        0.33,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.021021021021021023,
+        0.35867117117117114,
+        0.47047047047047047,
+        0.2742117117117117
+      ],
+      "overlap_ratio": 0.8544
+    },
+    {
+      "panel_index": 4,
+      "expected": [
+        0.5075,
+        0.33,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.5105105105105106,
+        0.35867117117117114,
+        0.46846846846846846,
+        0.2742117117117117
+      ],
+      "overlap_ratio": 0.8509
+    },
+    {
+      "panel_index": 5,
+      "expected": [
+        0.025,
+        0.635,
+        0.95,
+        0.34
+      ],
+      "observed": [
+        0.021021021021021023,
+        0.6413288288288288,
+        0.9569569569569569,
+        0.2927927927927928
+      ],
+      "overlap_ratio": 0.8558
+    }
+  ],
+  "bubble_readback": []
+}

@@ -1,0 +1,9 @@
+# 以画面实际承担的信息选择风格起点。
+# hot_blood 国漫热血，cel 清透赛璐璐，painterly 轻写实厚涂，toon_3d 三维卡通，custom 自定义。
+schema_version: 1
+aspect_ratio: "3:4"
+language: "zh-CN"
+style_preset: cel
+default_text_mode: native_text
+default_grid: GRID_4A_DIALOGUE
+backend: codex-imagegen

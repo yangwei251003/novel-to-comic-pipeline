@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "page_id": "p06",
+  "episode_id": "e09",
+  "scene_id": "pump_room_vertical",
+  "aspect_ratio": "9:16",
+  "grid_layout": "GRID_4B_CLIMAX",
+  "recommended_text_mode": "native_text",
+  "hook": "高衡签下自己的名字，把启用备用管路的钥匙交给陈砚。",
+  "panels": [
+    {
+      "panel_index": 1,
+      "spatial_slot": "top_left",
+      "shot_type": "close-up",
+      "action_description": "Close on Chen's face at screen left, jaw still, his gaze screen right toward the old cabinet. Wet black hair and charcoal collar.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        }
+      ],
+      "bubbles": []
+    },
+    {
+      "panel_index": 2,
+      "spatial_slot": "top_right",
+      "shot_type": "medium shot",
+      "action_description": "Lin in sea-green and headset stays screen right, holds up her weathered plain route sheet in cold light. Serious eyes look left. No readable markings on the page.",
+      "characters": [
+        {
+          "id": "lin_jianwei",
+          "outfit": "rain_shift",
+          "side": "right",
+          "gaze": "left"
+        }
+      ],
+      "bubbles": []
+    },
+    {
+      "panel_index": 3,
+      "spatial_slot": "middle",
+      "shot_type": "close-up",
+      "action_description": "Large central panel: from center, Gao reaches left to drop a single brass key into Chen's open hand entering from LEFT. Gao keeps yellow hard hat and navy raincoat, Chen keeps rolled charcoal sleeve. An open logbook below shows only abstract single pen stroke. Broad blank area above Gao's face on upper right.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        },
+        {
+          "id": "gao_heng",
+          "outfit": "rain_shift",
+          "side": "center",
+          "gaze": "left"
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "b1",
+          "speaker": "gao_heng",
+          "bubble_type": "speech",
+          "position": [
+            0.51,
+            0.08,
+            0.42,
+            0.26
+          ],
+          "tail_target": [
+            0.68,
+            0.47
+          ],
+          "text": "这次我签。"
+        }
+      ]
+    },
+    {
+      "panel_index": 4,
+      "spatial_slot": "bottom",
+      "shot_type": "extreme close-up",
+      "action_description": "Low narrow quiet panel. The brass key turns in the visual foreground as Chen's fingers steadily close on it. Only one hand, credible thumb and knuckles. No lettering.",
+      "characters": [],
+      "bubbles": []
+    }
+  ]
+}

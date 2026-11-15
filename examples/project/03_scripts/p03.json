@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "page_id": "p03",
+  "episode_id": "e01",
+  "scene_id": "pump_room",
+  "aspect_ratio": "3:4",
+  "grid_layout": "GRID_5A_PROGRESSION",
+  "recommended_text_mode": "native_text",
+  "hook": "救援成功后，墙图下另一路黄灯开始呼吸。",
+  "panels": [
+    {
+      "panel_index": 1,
+      "spatial_slot": "top_left",
+      "shot_type": "medium shot",
+      "action_description": "Chen at frame left stands steady, eyes turned right at the round pressure gauge, one right hand raised with palm gently forward signaling wait.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        }
+      ],
+      "bubbles": []
+    },
+    {
+      "panel_index": 2,
+      "spatial_slot": "top_right",
+      "shot_type": "close-up",
+      "action_description": "Lin on right, gripping radio lightly, focused eyes turned left. She listens without speaking. Clear black headset boom and sea-green jacket.",
+      "characters": [
+        {
+          "id": "lin_jianwei",
+          "outfit": "rain_shift",
+          "side": "right",
+          "gaze": "left"
+        }
+      ],
+      "bubbles": []
+    },
+    {
+      "panel_index": 3,
+      "spatial_slot": "middle_left",
+      "shot_type": "extreme close-up",
+      "action_description": "Single old round gauge close-up, needle drops toward a painted lower hash mark. No numbers, no text.",
+      "characters": [],
+      "bubbles": []
+    },
+    {
+      "panel_index": 4,
+      "spatial_slot": "middle_right",
+      "shot_type": "medium shot",
+      "action_description": "View through open doorway: the wet drainage channel sends a sheet of water away along the concrete. No people. A warm rescue light in the distance.",
+      "characters": [],
+      "bubbles": []
+    },
+    {
+      "panel_index": 5,
+      "spatial_slot": "bottom",
+      "shot_type": "close-up",
+      "action_description": "A single tiny amber lamp has just lit on the dark unused part of the old cabinet. Fog and pipe details in cool silence, empty paper label without writing below.",
+      "characters": [],
+      "bubbles": []
+    }
+  ]
+}

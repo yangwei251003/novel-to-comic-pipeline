@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Novel-to-comic full-page storyboard",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "page_id": {
+      "$ref": "#/$defs/id"
+    },
+    "episode_id": {
+      "$ref": "#/$defs/id"
+    },
+    "scene_id": {
+      "$ref": "#/$defs/id"
+    },
+    "aspect_ratio": {
+      "enum": [
+        "3:4",
+        "9:16"
+      ]
+    },
+    "grid_layout": {
+      "enum": [
+        "GRID_4A_DIALOGUE",
+        "GRID_4B_CLIMAX",
+        "GRID_5A_PROGRESSION",
+        "GRID_3A_SPLASH"
+      ]
+    },
+    "recommended_text_mode": {
+      "enum": [
+        "native_text",
+        "post_overlay"
+      ]
+    },
+    "hook": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/panel"
+      },
+      "minItems": 3,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "schema_version",
+    "page_id",
+    "episode_id",
+    "scene_id",
+    "aspect_ratio",
+    "grid_layout",
+    "recommended_text_mode",
+    "hook",
+    "panels"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "side": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "point": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "tail": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "outfit": {
+          "$ref": "#/$defs/id"
+        },
+        "side": {
+          "$ref": "#/$defs/side"
+        },
+        "gaze": {
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "away"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "outfit",
+        "side",
+        "gaze"
+      ],
+      "additionalProperties": false
+    },
+    "bubble": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "speaker": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bubble_type": {
+          "enum": [
+            "speech",
+            "shout",
+            "thought",
+            "caption",
+            "sfx"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/bounds"
+        },
+        "tail_target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/tail"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\t]*\\S[^\\r\\n\\t]*$"
+        }
+      },
+      "required": [
+        "id",
+        "speaker",
+        "bubble_type",
+        "position",
+        "tail_target",
+        "text"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bubble_type": {
+                "enum": [
+                  "speech",
+                  "shout",
+                  "thought"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "$ref": "#/$defs/id"
+              },
+              "tail_target": {
+                "$ref": "#/$defs/tail"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "speaker": {
+                "type": "null"
+              },
+              "tail_target": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "panel": {
+      "type": "object",
+      "properties": {
+        "panel_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "spatial_slot": {
+          "enum": [
+            "top",
+            "middle_left",
+            "middle_right",
+            "bottom",
+            "top_left",
+            "top_right",
+            "middle",
+            "main"
+          ]
+        },
+        "shot_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action_description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actor"
+          }
+        },
+        "bubbles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bubble"
+          }
+        }
+      },
+      "required": [
+        "panel_index",
+        "spatial_slot",
+        "shot_type",
+        "action_description",
+        "characters",
+        "bubbles"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "grid_layout": {
+            "const": "GRID_4A_DIALOGUE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "panels": {
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 1
+                  },
+                  "spatial_slot": {
+                    "const": "top"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 2
+                  },
+                  "spatial_slot": {
+                    "const": "middle_left"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 3
+                  },
+                  "spatial_slot": {
+                    "const": "middle_right"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 4
+                  },
+                  "spatial_slot": {
+                    "const": "bottom"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "grid_layout": {
+            "const": "GRID_4B_CLIMAX"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "panels": {
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 1
+                  },
+                  "spatial_slot": {
+                    "const": "top_left"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 2
+                  },
+                  "spatial_slot": {
+                    "const": "top_right"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 3
+                  },
+                  "spatial_slot": {
+                    "const": "middle"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 4
+                  },
+                  "spatial_slot": {
+                    "const": "bottom"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "grid_layout": {
+            "const": "GRID_5A_PROGRESSION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "panels": {
+            "minItems": 5,
+            "maxItems": 5,
+            "prefixItems": [
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 1
+                  },
+                  "spatial_slot": {
+                    "const": "top_left"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 2
+                  },
+                  "spatial_slot": {
+                    "const": "top_right"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 3
+                  },
+                  "spatial_slot": {
+                    "const": "middle_left"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 4
+                  },
+                  "spatial_slot": {
+                    "const": "middle_right"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 5
+                  },
+                  "spatial_slot": {
+                    "const": "bottom"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "grid_layout": {
+            "const": "GRID_3A_SPLASH"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "panels": {
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 1
+                  },
+                  "spatial_slot": {
+                    "const": "top"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 2
+                  },
+                  "spatial_slot": {
+                    "const": "main"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "panel_index": {
+                    "const": 3
+                  },
+                  "spatial_slot": {
+                    "const": "bottom"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

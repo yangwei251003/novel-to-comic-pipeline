@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "title": "回水声",
+  "classification": {
+    "topics": [
+      "都市职场",
+      "救援悬疑",
+      "成人言情"
+    ],
+    "channel": "cross",
+    "primary_pattern": "game",
+    "secondary_patterns": [
+      "research",
+      "emotion"
+    ],
+    "drivers": {
+      "cliffhanger": {
+        "intensity": 4,
+        "unresolved_pages": 1,
+        "evidence": "粉笔逆流完成首轮揭示，旧线开出后续悬念。"
+      },
+      "reward": {
+        "interval_pages": 1,
+        "pattern": "variable",
+        "evidence": "发现逆流、签字给钥匙、两人救出和约见茶。"
+      },
+      "progress": {
+        "visible_nodes": [
+          "指针下行",
+          "红线露出",
+          "救援完成"
+        ],
+        "evidence": "压力表和通道红线。"
+      },
+      "emotion": {
+        "peak": 5,
+        "trough": 1,
+        "evidence": "第一次证据被忽视到同伴交付钥匙和伸手。"
+      },
+      "investment": {
+        "open_threads": [
+          "旧线十七"
+        ],
+        "serialized_investment": "期待角色再见及旧线谜题。",
+        "evidence": "黄灯与开篇拍门节拍对应。"
+      }
+    }
+  },
+  "episodes": [
+    {
+      "id": "e01",
+      "summary": "《回水声》3:4 单独成页方案。",
+      "scenes": [
+        {
+          "id": "pump_room",
+          "location": "旧泵房",
+          "time": "暴雨深夜",
+          "axis": {
+            "description": "摄像机位始终在桌与泵之间一侧，陈砚左、林见微右、高衡居中。",
+            "positions": {
+              "chen_yan": "left",
+              "lin_jianwei": "right",
+              "gao_heng": "center"
+            }
+          },
+          "continuity_in": "压力表与绿灯仍运行，东侧水位上涨。",
+          "continuity_out": "两人已救出，旧线灯闪。",
+          "pages": [
+            {
+              "id": "p01",
+              "beat": "从绿灯到回流证据",
+              "hook": "粉笔尾迹向进水口折返，绿灯的说法被眼前水流推翻。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 5,
+                  "end_line": 29
+                }
+              ]
+            },
+            {
+              "id": "p02",
+              "beat": "绿灯失效后用现场记录撬动决策",
+              "hook": "高衡签下自己的名字，把启用备用管路的钥匙交给陈砚。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 33,
+                  "end_line": 49
+                }
+              ]
+            },
+            {
+              "id": "p03",
+              "beat": "压力回落到救援兑现，再打开旧线问题",
+              "hook": "救援成功后，墙图下另一路黄灯开始呼吸。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 53,
+                  "end_line": 67
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two_cups",
+          "location": "旧泵房桌边",
+          "time": "救援结束后",
+          "axis": {
+            "description": "摄像机位始终在桌与泵之间一侧，陈砚左、林见微右、高衡居中。",
+            "positions": {
+              "chen_yan": "left",
+              "lin_jianwei": "right"
+            }
+          },
+          "continuity_in": "东侧救援已完成。",
+          "continuity_out": "两只纸杯靠拢，约明天。",
+          "pages": [
+            {
+              "id": "p04",
+              "beat": "在雨声退去后用握手兑现选择",
+              "hook": "两只纸杯的杯沿碰在一起，两人约好明天喝茶。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 71,
+                  "end_line": 89
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "summary": "《回水声》9:16 单独成页方案。",
+      "scenes": [
+        {
+          "id": "pump_room_vertical",
+          "location": "旧泵房",
+          "time": "暴雨深夜",
+          "axis": {
+            "description": "摄像机位始终在桌与泵之间一侧，陈砚左、林见微右、高衡居中。",
+            "positions": {
+              "chen_yan": "left",
+              "lin_jianwei": "right",
+              "gao_heng": "center"
+            }
+          },
+          "continuity_in": "压力表与绿灯仍运行，东侧水位上涨。",
+          "continuity_out": "两人已救出，旧线灯闪。",
+          "pages": [
+            {
+              "id": "p05",
+              "beat": "从绿灯到回流证据",
+              "hook": "粉笔尾迹向进水口折返，绿灯的说法被眼前水流推翻。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 5,
+                  "end_line": 29
+                }
+              ]
+            },
+            {
+              "id": "p06",
+              "beat": "绿灯失效后用现场记录撬动决策",
+              "hook": "高衡签下自己的名字，把启用备用管路的钥匙交给陈砚。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 33,
+                  "end_line": 49
+                }
+              ]
+            },
+            {
+              "id": "p07",
+              "beat": "压力回落到救援兑现，再打开旧线问题",
+              "hook": "救援成功后，墙图下另一路黄灯开始呼吸。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 53,
+                  "end_line": 67
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two_cups_vertical",
+          "location": "旧泵房桌边",
+          "time": "救援结束后",
+          "axis": {
+            "description": "摄像机位始终在桌与泵之间一侧，陈砚左、林见微右、高衡居中。",
+            "positions": {
+              "chen_yan": "left",
+              "lin_jianwei": "right"
+            }
+          },
+          "continuity_in": "东侧救援已完成。",
+          "continuity_out": "两只纸杯靠拢，约明天。",
+          "pages": [
+            {
+              "id": "p08",
+              "beat": "在雨声退去后用握手兑现选择",
+              "hook": "两只纸杯的杯沿碰在一起，两人约好明天喝茶。",
+              "source_spans": [
+                {
+                  "path": "raw_novel/original_story.md",
+                  "start_line": 71,
+                  "end_line": 89
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

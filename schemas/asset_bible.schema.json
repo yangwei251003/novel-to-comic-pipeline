@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Novel-to-comic asset bible",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "enum": [
+            "hot_blood",
+            "cel",
+            "painterly",
+            "toon_3d",
+            "custom"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference": {
+          "$ref": "#/$defs/asset_path"
+        }
+      },
+      "required": [
+        "preset",
+        "prompt",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "visual_checks": {
+      "type": "object",
+      "properties": {
+        "thumbnail_64px": {
+          "type": "boolean"
+        },
+        "grayscale": {
+          "type": "boolean"
+        },
+        "group": {
+          "type": "boolean"
+        },
+        "group_reference": {
+          "$ref": "#/$defs/asset_path"
+        }
+      },
+      "required": [
+        "thumbnail_64px",
+        "grayscale",
+        "group",
+        "group_reference"
+      ],
+      "additionalProperties": false
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "style",
+    "visual_checks",
+    "characters",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "asset_path": {
+      "type": "string",
+      "pattern": "^02_assets/(?:[^/\\\\:]+/)*[^/\\\\:]+\\.(?:[Pp][Nn][Gg]|[Jj][Pp][Ee]?[Gg]|[Ww][Ee][Bb][Pp])$"
+    },
+    "character": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "function": {
+          "enum": [
+            "carrier",
+            "mirror",
+            "outlet",
+            "informant",
+            "relief"
+          ]
+        },
+        "silhouette": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[A-Fa-f0-9]{6}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "maxItems": 3
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "anchor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "locked_features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "references": {
+          "type": "object",
+          "properties": {
+            "portrait": {
+              "$ref": "#/$defs/asset_path"
+            },
+            "turnaround": {
+              "$ref": "#/$defs/asset_path"
+            },
+            "expressions": {
+              "$ref": "#/$defs/asset_path"
+            }
+          },
+          "required": [
+            "portrait",
+            "turnaround",
+            "expressions"
+          ],
+          "additionalProperties": false
+        },
+        "outfits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outfit"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "function",
+        "silhouette",
+        "colors",
+        "signature",
+        "anchor",
+        "locked_features",
+        "references",
+        "outfits"
+      ],
+      "additionalProperties": false
+    },
+    "outfit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference": {
+          "$ref": "#/$defs/asset_path"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference": {
+          "$ref": "#/$defs/asset_path"
+        }
+      },
+      "required": [
+        "id",
+        "anchor"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

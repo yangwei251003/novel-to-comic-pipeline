@@ -1,0 +1,4 @@
+jsonschema>=4.23,<5
+PyYAML>=6.0.2,<7
+Pillow>=11,<13
+fonttools>=4.54,<5

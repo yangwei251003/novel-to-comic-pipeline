@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Novel-to-Comic candidate QA report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "page_id", "page_script_sha256", "candidate_sha256", "scores", "total_score", "decision", "issues_detected", "panel_comparison", "bubble_readback"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "page_id": {"type": "string", "minLength": 1},
+    "page_script_sha256": {"$ref": "#/$defs/sha256"},
+    "candidate_sha256": {"$ref": "#/$defs/sha256"},
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grid_and_layout", "character_consistency", "text_and_bubbles", "anatomy_and_artifacts"],
+      "properties": {
+        "grid_and_layout": {"type": "integer", "minimum": 0, "maximum": 30},
+        "character_consistency": {"type": "integer", "minimum": 0, "maximum": 30},
+        "text_and_bubbles": {"enum": [0, 25]},
+        "anatomy_and_artifacts": {"type": "integer", "minimum": 0, "maximum": 15}
+      }
+    },
+    "total_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "decision": {"enum": ["PASS", "TEXT_FIX_ONLY", "REGENERATE_PAGE"]},
+    "issues_detected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "panel_index", "observed", "expected", "bbox", "targeted_fix_prompt", "hard"],
+        "properties": {
+          "category": {"enum": ["grid_and_layout", "character_consistency", "text_and_bubbles", "anatomy_and_artifacts"]},
+          "panel_index": {"type": ["integer", "null"], "minimum": 1},
+          "observed": {"type": "string", "minLength": 1},
+          "expected": {"type": "string", "minLength": 1},
+          "bbox": {"anyOf": [{"$ref": "#/$defs/rectangle"}, {"type": "null"}]},
+          "targeted_fix_prompt": {"type": "string", "minLength": 1},
+          "hard": {"type": "boolean"}
+        }
+      }
+    },
+    "panel_comparison": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["panel_index", "expected", "observed", "overlap_ratio"],
+        "properties": {
+          "panel_index": {"type": "integer", "minimum": 1},
+          "expected": {"anyOf": [{"$ref": "#/$defs/rectangle"}, {"type": "null"}]},
+          "observed": {"anyOf": [{"$ref": "#/$defs/rectangle"}, {"type": "null"}]},
+          "overlap_ratio": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "bubble_readback": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "panel_index", "expected_text", "observed_text", "expected_speaker", "observed_speaker", "bbox", "tail_target", "glyphs_valid", "legible", "match"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "panel_index": {"type": "integer", "minimum": 1},
+          "expected_text": {"type": ["string", "null"]},
+          "observed_text": {"type": ["string", "null"]},
+          "expected_speaker": {"type": ["string", "null"]},
+          "observed_speaker": {"type": ["string", "null"]},
+          "bbox": {"anyOf": [{"$ref": "#/$defs/rectangle"}, {"type": "null"}]},
+          "tail_target": {"anyOf": [{"$ref": "#/$defs/point"}, {"type": "null"}]},
+          "glyphs_valid": {"type": "boolean"},
+          "legible": {"type": "boolean"},
+          "match": {"type": "boolean"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "rectangle": {
+      "type": "array",
+      "items": {"type": "number", "minimum": 0, "maximum": 1},
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "point": {
+      "type": "array",
+      "items": {"type": "number", "minimum": 0, "maximum": 1},
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

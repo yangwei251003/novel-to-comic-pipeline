@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "page_id": "p01",
+  "page_script_sha256": "12854c5856b68b182c8362598132122cc68aa687fa2ac634c76d1cf814bcd396",
+  "candidate_sha256": "f8e237b95f077ca7bcf6706db350d72de8a30beea64b10baa7b0eff92c68e860",
+  "scores": {
+    "grid_and_layout": 29,
+    "character_consistency": 29,
+    "anatomy_and_artifacts": 14,
+    "text_and_bubbles": 25
+  },
+  "total_score": 97,
+  "decision": "PASS",
+  "issues_detected": [],
+  "panel_comparison": [
+    {
+      "panel_index": 1,
+      "expected": [
+        0.025,
+        0.025,
+        0.95,
+        0.27
+      ],
+      "observed": [
+        0.018,
+        0.015,
+        0.964,
+        0.326
+      ],
+      "overlap_ratio": 0.8162
+    },
+    {
+      "panel_index": 2,
+      "expected": [
+        0.025,
+        0.31,
+        0.4675,
+        0.35
+      ],
+      "observed": [
+        0.018,
+        0.351,
+        0.444,
+        0.333
+      ],
+      "overlap_ratio": 0.7653
+    },
+    {
+      "panel_index": 3,
+      "expected": [
+        0.5075,
+        0.31,
+        0.4675,
+        0.35
+      ],
+      "observed": [
+        0.477,
+        0.351,
+        0.505,
+        0.333
+      ],
+      "overlap_ratio": 0.7711
+    },
+    {
+      "panel_index": 4,
+      "expected": [
+        0.025,
+        0.675,
+        0.95,
+        0.3
+      ],
+      "observed": [
+        0.018,
+        0.696,
+        0.964,
+        0.292
+      ],
+      "overlap_ratio": 0.8793
+    }
+  ],
+  "bubble_readback": [
+    {
+      "id": "b1",
+      "panel_index": 1,
+      "expected_text": "水还在涨。",
+      "observed_text": "水还在涨。",
+      "expected_speaker": "lin_jianwei",
+      "observed_speaker": "lin_jianwei",
+      "bbox": [
+        0.488,
+        0.025,
+        0.227,
+        0.1
+      ],
+      "tail_target": [
+        0.712,
+        0.126
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": true
+    }
+  ]
+}

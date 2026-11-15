@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+.work/
+examples/project/04_output/
+examples/project/.state.lock

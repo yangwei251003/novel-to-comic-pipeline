@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "page_id": "p07",
+  "page_script_sha256": "5809a01f85ad7a83ab8036cc26e7e582a96e548099962b9f82496950155a60a0",
+  "candidate_sha256": "479d15611ab69959d8f1179028f4f74c9c8f631474602d0ff70c2b78b9b4398f",
+  "scores": {
+    "grid_and_layout": 17,
+    "character_consistency": 29,
+    "anatomy_and_artifacts": 14,
+    "text_and_bubbles": 0
+  },
+  "total_score": 60,
+  "decision": "REGENERATE_PAGE",
+  "issues_detected": [
+    {
+      "category": "grid_and_layout",
+      "panel_index": null,
+      "observed": "observed panels [1, 2, 3, 5]",
+      "expected": "panels [1, 2, 3, 4, 5]",
+      "bbox": null,
+      "targeted_fix_prompt": "Restore the specified panel count and reading order.",
+      "hard": true
+    },
+    {
+      "category": "text_and_bubbles",
+      "panel_index": 1,
+      "observed": "extra1: '先别动，再稳一下，看压力的回落速度。', speaker 'chen_yan', panel 1, legible=True, valid glyphs=True, tail=[0.23123123123123124, 0.16047297297297297]",
+      "expected": "extra1: no additional text",
+      "bbox": [
+        0.2172172172172172,
+        0.06813063063063063,
+        0.1871871871871872,
+        0.09515765765765766
+      ],
+      "targeted_fix_prompt": "Remove only the unexpected text in panel 1, preserving the underlying art.",
+      "hard": false
+    },
+    {
+      "category": "text_and_bubbles",
+      "panel_index": 2,
+      "observed": "extra2: '收到，上游的救援泵已经并入，正在增流，保持当前节奏。', speaker 'lin_jianwei', panel 2, legible=True, valid glyphs=True, tail=[0.7137137137137137, 0.19369369369369369]",
+      "expected": "extra2: no additional text",
+      "bbox": [
+        0.5115115115115115,
+        0.07038288288288289,
+        0.2132132132132132,
+        0.1356981981981982
+      ],
+      "targeted_fix_prompt": "Remove only the unexpected text in panel 2, preserving the underlying art.",
+      "hard": false
+    },
+    {
+      "category": "text_and_bubbles",
+      "panel_index": 5,
+      "observed": "extra3: '救援到位，东区水位已经转降。……不过你看，这一路的黄灯也亮了，旧线的问题，恐怕才刚开始。', speaker None, panel 5, legible=True, valid glyphs=True, tail=[0.3763763763763764, 0.7967342342342343]",
+      "expected": "extra3: no additional text",
+      "bbox": [
+        0.03903903903903904,
+        0.6711711711711712,
+        0.32732732732732733,
+        0.15371621621621623
+      ],
+      "targeted_fix_prompt": "Remove only the unexpected text in panel 5, preserving the underlying art.",
+      "hard": false
+    }
+  ],
+  "panel_comparison": [
+    {
+      "panel_index": 1,
+      "expected": [
+        0.025,
+        0.025,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.02002002002002002,
+        0.06475225225225226,
+        0.4754754754754755,
+        0.2922297297297297
+      ],
+      "overlap_ratio": 0.7426
+    },
+    {
+      "panel_index": 2,
+      "expected": [
+        0.5075,
+        0.025,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.5105105105105106,
+        0.06475225225225226,
+        0.4674674674674675,
+        0.2922297297297297
+      ],
+      "overlap_ratio": 0.7454
+    },
+    {
+      "panel_index": 3,
+      "expected": [
+        0.025,
+        0.33,
+        0.4675,
+        0.29
+      ],
+      "observed": [
+        0.015015015015015015,
+        0.36486486486486486,
+        0.9679679679679679,
+        0.28716216216216217
+      ],
+      "overlap_ratio": 0.4053
+    },
+    {
+      "panel_index": 4,
+      "expected": [
+        0.5075,
+        0.33,
+        0.4675,
+        0.29
+      ],
+      "observed": null,
+      "overlap_ratio": null
+    },
+    {
+      "panel_index": 5,
+      "expected": [
+        0.025,
+        0.635,
+        0.95,
+        0.34
+      ],
+      "observed": [
+        0.02002002002002002,
+        0.660472972972973,
+        0.958958958958959,
+        0.2719594594594595
+      ],
+      "overlap_ratio": 0.7939
+    }
+  ],
+  "bubble_readback": [
+    {
+      "id": "extra1",
+      "panel_index": 1,
+      "expected_text": null,
+      "observed_text": "先别动，再稳一下，看压力的回落速度。",
+      "expected_speaker": null,
+      "observed_speaker": "chen_yan",
+      "bbox": [
+        0.2172172172172172,
+        0.06813063063063063,
+        0.1871871871871872,
+        0.09515765765765766
+      ],
+      "tail_target": [
+        0.23123123123123124,
+        0.16047297297297297
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": false
+    },
+    {
+      "id": "extra2",
+      "panel_index": 2,
+      "expected_text": null,
+      "observed_text": "收到，上游的救援泵已经并入，正在增流，保持当前节奏。",
+      "expected_speaker": null,
+      "observed_speaker": "lin_jianwei",
+      "bbox": [
+        0.5115115115115115,
+        0.07038288288288289,
+        0.2132132132132132,
+        0.1356981981981982
+      ],
+      "tail_target": [
+        0.7137137137137137,
+        0.19369369369369369
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": false
+    },
+    {
+      "id": "extra3",
+      "panel_index": 5,
+      "expected_text": null,
+      "observed_text": "救援到位，东区水位已经转降。……不过你看，这一路的黄灯也亮了，旧线的问题，恐怕才刚开始。",
+      "expected_speaker": null,
+      "observed_speaker": null,
+      "bbox": [
+        0.03903903903903904,
+        0.6711711711711712,
+        0.32732732732732733,
+        0.15371621621621623
+      ],
+      "tail_target": [
+        0.3763763763763764,
+        0.7967342342342343
+      ],
+      "glyphs_valid": true,
+      "legible": true,
+      "match": false
+    }
+  ]
+}

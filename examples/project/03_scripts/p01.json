@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "page_id": "p01",
+  "episode_id": "e01",
+  "scene_id": "pump_room",
+  "aspect_ratio": "3:4",
+  "grid_layout": "GRID_4A_DIALOGUE",
+  "recommended_text_mode": "native_text",
+  "hook": "粉笔尾迹向进水口折返，绿灯的说法被眼前水流推翻。",
+  "panels": [
+    {
+      "panel_index": 1,
+      "spatial_slot": "top",
+      "shot_type": "medium wide",
+      "action_description": "Rain rattles the narrow back window of the old underground pump house. Chen in his rolled charcoal mechanic coverall on screen LEFT kneels by the low inspection trough. Lin in a sea-green short shell and black headset on screen RIGHT holds the radio. Meter, cool pipe wall, tiny green cabinet lamp. Leave top right wall space.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        },
+        {
+          "id": "lin_jianwei",
+          "outfit": "rain_shift",
+          "side": "right",
+          "gaze": "left"
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "b1",
+          "speaker": "lin_jianwei",
+          "bubble_type": "speech",
+          "position": [
+            0.51,
+            0.08,
+            0.42,
+            0.26
+          ],
+          "tail_target": [
+            0.78,
+            0.47
+          ],
+          "text": "水还在涨。"
+        }
+      ]
+    },
+    {
+      "panel_index": 2,
+      "spatial_slot": "middle_left",
+      "shot_type": "extreme close-up",
+      "action_description": "An isolated round industrial pressure gauge needle twitches up. No labels or numerals, only the dial's plain hash marks.",
+      "characters": [],
+      "bubbles": []
+    },
+    {
+      "panel_index": 3,
+      "spatial_slot": "middle_right",
+      "shot_type": "medium close-up",
+      "action_description": "Chen at left kneels with intent, uses his right hand to draw a tiny white chalk line on the dry edge of the shallow metal trough. Lin remains off screen.",
+      "characters": [
+        {
+          "id": "chen_yan",
+          "outfit": "rain_shift",
+          "side": "left",
+          "gaze": "right"
+        }
+      ],
+      "bubbles": []
+    },
+    {
+      "panel_index": 4,
+      "spatial_slot": "bottom",
+      "shot_type": "close-up",
+      "action_description": "The page cliffhanger. Close-up in near silence of white chalk particles curling in the visible water toward the inlet, opposite a stamped simple black arrow on the dry metal edge. Crisp sharp chalk wake and cool water. No text, no faces.",
+      "characters": [],
+      "bubbles": []
+    }
+  ]
+}
