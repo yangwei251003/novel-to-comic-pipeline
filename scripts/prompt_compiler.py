@@ -550,6 +550,20 @@ def _write_manifest(project, output, rendered):
     if not output_path.is_relative_to(root / "04_output") or output_path.suffix.lower() != ".json":
         raise ContractError("Manifest destination must be a JSON file inside 04_output")
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    if output_path.exists():
+        import hashlib
+        previous = output_path.read_bytes()
+        if previous == rendered.encode("utf-8"):
+            return
+        digest = hashlib.sha256(previous).hexdigest()
+        revision = output_path.with_name(f"{output_path.stem}.{digest}.previous.json")
+        try:
+            with revision.open("xb") as backup:
+                backup.write(previous)
+        except FileExistsError:
+            if revision.read_bytes() != previous:
+                raise ContractError("Previous manifest backup differs. Choose a new output path.")
+
     with tempfile.NamedTemporaryFile(
         mode="w", encoding="utf-8", newline="\n", dir=output_path.parent, delete=False
     ) as temp:
