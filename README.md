@@ -60,3 +60,7 @@ python -m unittest discover -s tests -v
 ## 许可
 
 项目源码与原创样例使用 [MIT](LICENSE)。排字使用的 [Noto Sans CJK SC Regular](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese) 随附 [SIL Open Font License 1.1](assets/fonts/OFL.txt)，字体 SHA-256 为 `2c76254f6fc379fdfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b`。研究引用作品归各权利人所有。
+
+## 使用与边界 · 按页复审
+
+`python scripts/review_diff.py old/03_scripts new/03_scripts`。按 page_id 匹配，逐格检查角色、气泡和构图。增删格需整页复看。只比较脚本，不检测独立素材文件或生成图变化。
